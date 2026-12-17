@@ -18,9 +18,9 @@ const pw=require('playwright-core'),assert=require('node:assert/strict')
  assert(await page.isVisible('#off'))
  const sos=page.locator('#sos')
  await sos.focus();await page.keyboard.down('Space');await page.waitForTimeout(450);await page.keyboard.up('Space')
- assert.equal(await page.textContent('#alertText'),'No active alerts')
+ assert.equal(await page.textContent('#alertText'),'No alert received')
  await page.keyboard.down('Space');await page.waitForTimeout(1700);await page.keyboard.up('Space')
- assert.match(await page.textContent('#alertText'),/pending/);assert(!(await page.isVisible('#off')))
+ assert.match(await page.textContent('#sos'),/pending/);assert.equal(await page.textContent('#alertText'),'No alert received');assert(!(await page.isVisible('#off')))
  await page.click('#relay')
  await page.waitForSelector('#ack');await snap('sos')
  await page.click('#ack');assert.match(await page.textContent('#alertText'),/confirmed/)
@@ -33,6 +33,3 @@ const pw=require('playwright-core'),assert=require('node:assert/strict')
  console.log('passed')
  }finally{await b.close()}
 })()
-
-
-

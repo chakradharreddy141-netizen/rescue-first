@@ -4,7 +4,7 @@
 
 **When GPS disappears underground, how does a worker tell the supervisor where to look?**
 
-[**Open the 3D experience ↗**](https://rescue-first-zeta.vercel.app/) &nbsp; · &nbsp; [**Jump to the rescue demo ↗**](https://rescue-first-zeta.vercel.app/#room) &nbsp; · &nbsp; [Run locally](#run-locally)
+[**Try Core and calculate costs ↗**](https://rescue-first-zeta.vercel.app/core.html) &nbsp; · &nbsp; [**Open the 3D experience ↗**](https://rescue-first-zeta.vercel.app/) &nbsp; · &nbsp; [**Jump to the rescue demo ↗**](https://rescue-first-zeta.vercel.app/#room) &nbsp; · &nbsp; [Run locally](#run-locally)
 
 [![Yellow hard hat with a clip-on camera, side controls and rear radio module](docs/helmet.jpg)](https://rescue-first-zeta.vercel.app/)
 
@@ -15,6 +15,10 @@ Arjun walks into a tunnel. His supervisor’s map still shows him at the entranc
 Rescue First proposes a kit that clips onto a hard hat. Underground, the helmet reads a nearby wall marker and sends the zone name to a supervisor by radio. Arjun can switch off his camera and still share his location.
 
 > **Project stage** · Interactive browser prototype. The helmet, tunnel, camera views, radio links and emergency messages are simulated. The demo uses no personal location or camera data and contacts no emergency service. Physical performance and helmet compatibility remain unverified.
+
+## What we plan to build first
+
+**Core** is the proposed camera-free experiment. [Simulate a lost reply and compare equipment costs](https://rescue-first-zeta.vercel.app/core.html). **Vision** is the future helmet concept illustrated below. Neither is a field-tested product.
 
 ## Try the rescue in under a minute
 
@@ -98,6 +102,8 @@ The test script requires Microsoft Edge. It checks scroll positions, mobile layo
 | [viewer.js](src/viewer.js) · [tunnel.js](src/tunnel.js) | Scroll choreography, camera and tunnel lighting |
 | [simulator.js](src/simulator.js) | Privacy, location, alert timing and supervisor actions |
 | [room.html](src/room.html) · [field.css](src/field.css) | Guided demo and responsive layout |
+
+The standalone Core experience is maintained directly in public/core.html, public/core.css and public/core.js. Its cost assumptions are in public/bench.csv.
 
 Commit the regenerated public/index.html with source changes. Vercel serves the public directory from main.
 

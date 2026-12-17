@@ -1,0 +1,37 @@
+const pw=require('playwright-core'),assert=require('node:assert/strict')
+;(async()=>{
+ const b=await pw.chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader']})
+ try{
+ const p=await b.newPage({viewport:{width:1320,height:880}})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.setDefaultTimeout(8000)
+ await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('../public/index.html')).href)
+ await p.waitForSelector('figure canvas')
+ await p.screenshot({path:'start.png'})
+ await p.locator('header a.coreLink').click()
+ await p.waitForSelector('#send')
+ const click=id=>p.locator('#'+id).click()
+ const mode=m=>p.click('[data-mode='+m+']')
+ const check=async(id,pattern)=>assert.match(await p.innerText('#'+id),pattern)
+ await p.screenshot({path:'core.png'})
+ await click('send');await click('ack');await check('worker',/Supervisor confirmed/)
+ await mode('marker');await click('send');await check('info',/unknown/)
+ await mode('reply');await click('send');await click('ack');await check('worker',/No reply/);await click('fix');await check('worker',/confirmed/)
+ await mode('radio');await click('send');await check('desk',/No alert/);await click('fix')
+ await p.waitForFunction(()=>!document.querySelector('#ack').disabled)
+ await click('ack');await check('worker',/confirmed/)
+ await check('total',/8,675/);await click('access');await check('total',/60,675/)
+ await p.locator('#w').press('End');await check('capacity',/above/)
+ await click('defaults');await check('total',/8,675/)
+ await p.locator('#cost').scrollIntoViewIfNeeded()
+ await p.screenshot({path:'cost.png'})
+ for(const width of [320,390,768,1280]){
+ await p.setViewportSize({width,height:844})
+ await p.evaluate(()=>{window.scrollTo({top:0,behavior:'instant'});document.querySelectorAll('details').forEach(d=>d.open=true)})
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ if(width===390)await p.screenshot({path:'mobilecore.png'})
+ }
+ assert.deepEqual(errors,[]);console.log('Core checks passed')
+ }finally{await b.close()}
+})()

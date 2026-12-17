@@ -26,13 +26,13 @@ sun.shadow.normalBias=.00056;sun.shadow.bias=-.00022;sun.shadow.radius=3
 root.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true}})
 const back=new T.DirectionalLight(0xdceaff,1.45);back.position.set(-1,.6,-1);scene.add(back)
 const shots=[
-[0,'01   /   THE RETROFIT','Rescue First.','When GPS disappears, how does a worker call for help? Scroll to meet Arjun and try his helmet.'],
-[.13,'02   /   EXPLODED VIEW','Under the rim.','The camera, controls and power core lift away. The original shell stays intact.'],
-[.405,'03   /   REAR CORE      ·      145 G','Power & position.','The back holds the battery and radio. The radio sends short messages underground when mobile coverage disappears.'],
-[.569,'04   /   CAMERA BAR      ·      95 G','In clear view.','Twin work lights flank a 2 MP camera. A green indicator shows when the camera is active.'],
+[0,'01   /   VISION · 3D CONCEPT','Rescue First.','How does a worker call for help underground? Scroll for the helmet concept or try Core, our camera-free plan.'],
+[.13,'02   /   EXPLODED VIEW','Under the rim.','The camera, controls and power core lift away. Fit still needs testing on each helmet model.'],
+[.405,'03   /   REAR CORE      ·      145 G','Power & position.','A proposed battery and radio send short alerts through installed gateways. Tunnel bends can interrupt the link.'],
+[.569,'04   /   CAMERA BAR      ·      95 G','In clear view.','Twin work lights flank a 2 MP camera. Power off means no footage from that interval. Core skips video entirely.'],
 [.708,'05   /   LEFT CONTROLS      ·      30 G','Within reach.','An amber privacy switch and a guarded red SOS button are shaped to feel different through gloves.'],
 [.825,'06   /   HARNESS','Along the rim.','Three clips route the cable between modules without drilling into the shell.'],
-[.96,'07   /   ASSEMBLED','One kit.','Three modules, approximately 270 g combined. Scroll through the lens to follow Arjun underground.']]
+[.96,'07   /   ASSEMBLED','One kit.','Design target · about 270 g, pending weigh-in. Scroll through the lens to follow Arjun underground.']]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let p=0,target=0,angle=0,tilt=0,start,last=0,frame=0,active=-1
 // time, yaw, pitch, frame width in mm, target x/y/z

@@ -49,7 +49,7 @@ function alarm(){
  if(!state||state.sos)return
  cancelHold();armedUntil=0
  state.sos=true;state.next=now();state.bursts=0
- record(state.privacy?'SOS overrode privacy. Recording begins now.':'SOS activated. Local recording locked.')
+ record(state.privacy?'Camera restarts. No footage while power was off.':'SOS activated. Local recording locked.')
  refresh()
 }
 function refresh(){
@@ -87,10 +87,10 @@ function refresh(){
  q('#marker').classList.toggle('zone',s.mesh)
  q('#marker').hidden=s.inside&&(!s.relay||(s.mesh&&!s.beacon))
  q('#incident').classList.toggle('active',s.sos&&!s.ack)
- msg('#alertText',!s.sos?'No active alerts':s.ack?'Arjun’s alert confirmed':!s.sent?'SOS pending · Attempt '+s.bursts:'Arjun needs help')
- q('#ack').hidden=!s.sent||s.ack
+ msg('#alertText',!s.sent?'No alert received':s.ack?'Arjun’s alert confirmed':'Arjun needs help')
+ q('#ack').hidden=!s.sent||s.ack||!online
  q('#assist').hidden=s.sos;q('#sos').disabled=s.sos
- msg('#sos span',s.ack?'SOS acknowledged':s.sos?'SOS active · Burst '+s.bursts:'Hold SOS · 1.5 s')
+ msg('#sos span',s.ack?'SOS acknowledged':s.sos?(s.sent?'SOS active · Burst ':'SOS pending · Attempt ')+s.bursts:'Hold SOS · 1.5 s')
  guide(s,online);msg('#assist',armedUntil>t?'Confirm simulated SOS':'Send SOS with two taps')
 }
 function cancelHold(){
@@ -138,7 +138,7 @@ function guide(s,online){
  msg('#path div:last-child em',s.sos&&!s.ack&&s.sent?'Gets SOS':!online?'No updates':!s.mesh?'Last GPS fix':s.beacon?'Sees B3':'No location')
  let [step,title,copy,label,action]=
  s.ack?['COMPLETE','The supervisor got the message.','Confirmation stops repeat alerts. It does not mean help has arrived. Reset to try another rescue.','Replay','restart']:
- s.sos&&s.sent?['4 / 4   ·   SUPERVISOR','Arjun needs help.','You’re now the supervisor in the control room. Confirm you received the emergency message.','Confirm receipt','ack']:
+ s.sos&&s.sent&&online?['4 / 4   ·   SUPERVISOR','Arjun needs help.','You’re now the supervisor in the control room. Confirm you received the emergency message.','Confirm receipt','ack']:
  !online?['RADIO LINK DOWN','Messages can’t get through.',s.sos?'The helmet retries every two seconds. Restore the radio link to deliver the SOS.':'A relay passes messages from the helmet to the supervisor. Turn it back on to reconnect.','Restore radio','relay']:
  s.sos?['SENDING','Retrying the alert…','The radio link is back. The next attempt will send Arjun’s SOS.','','']:
  !s.inside?['1 / 4   ·   WORKER','Walk into the tunnel with Arjun.','Outside, GPS shows his location. Watch what the supervisor sees when the tunnel blocks GPS.','Enter tunnel','inside']:
