@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rescue First | Meet the crew</title>
+<meta name="description" content="Follow six workers underground. Try a rescue, a lost signal and an evacuation in a guided simulation.">
+<link rel="stylesheet" href="crew.css">
+</head><body>
+<header><nav><a class="brand" href="index.html"><b>+</b> Rescue First</a><div><a href="index.html">3D helmet</a><a href="core.html#risks">How it works</a><a href="core.html#cost">Costs</a></div></nav></header>
+<main>
+<div class="top"><div><small>GUIDED SIMULATION &nbsp; / &nbsp; TUNNEL B</small><h1>Six people. One shift.</h1></div>
+<p>You're the supervisor. Choose a story and follow the yellow button to see what happens underground.</p></div>
+<div class="stories" aria-label="Choose a story" id="stories"></div>
+<div class="guide">
+<div aria-live="polite" aria-atomic="true"><small id="step"></small><h2 id="title"></h2><p id="copy"></p></div>
+<div class="controls"><button id="action"></button><button id="again" aria-label="Restart this story" title="Restart this story">↻</button></div>
+</div>
+<div class="grid">
+<div class="canvas">
+<div class="mapHead"><h3>Where is everyone?</h3><span id="count"></span></div>
+<div id="map">
+<svg viewBox="0 0 720 360" role="img" aria-label="Tunnel plan from the meeting point outside to the entrance and three underground areas" preserveAspectRatio="none">
+<defs>
+<pattern id="slope" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#a0b4c4" opacity=".13"/></pattern>
+<pattern id="mesh" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 34V0H34" stroke="#ffffff0c" fill="none"/></pattern>
+<linearGradient id="hill" x2=".8" y2="1"><stop stop-color="#2a3946"/><stop offset="1" stop-color="#16202a"/></linearGradient>
+<path id="route" d="M86 230H290Q320 230 347 203L437 113Q454 96 480 96H690M348 202L420 274Q435 288 454 288H649"/>
+</defs>
+<path fill="url(#hill)" d="M184 0L155 43L187 82L166 125L192 168L169 225L184 276L151 360H720V0Z"/>
+<path fill="url(#slope)" d="M184 0L155 43L187 82L166 125L192 168L169 225L184 276L151 360H720V0Z"/>
+<g fill="none" stroke="#88a1bb" opacity=".19">
+<path d="M198 0L172 43L208 78L181 125L210 165L188 225L199 278L170 360"/>
+<path d="M220 0Q189 40 230 70T229 172T221 265L201 360"/>
+<path d="M300 0C410 115 210 126 302 360M330 0C455 118 252 118 338 360M360 0C496 124 282 160 381 360"/>
+<path d="M720 196Q639 152 545 205T382 24M720 178Q639 134 545 187T393 0M720 215Q655 178 567 227T366 28"/>
+</g><rect fill="url(#mesh)" width="720" height="360"/>
+<rect x="36" y="172" width="104" height="116" rx="18" stroke="#65dcb3" stroke-dasharray="6 6" fill="#52daba10"/>
+<g stroke-linejoin="round" stroke-linecap="round" fill="none">
+<use href="#route" stroke="#607281" stroke-width="58"/>
+<use href="#route" stroke="#0a1015" stroke-width="53"/>
+<use href="#route" stroke="#263640" stroke-width="38"/>
+<use href="#route" stroke="#778e9d" stroke-width="2" stroke-dasharray="8 8"/>
+</g>
+<path d="M181 187V274M190 187V274" stroke="#ffbd4a" stroke-width="4"/>
+</svg>
+<span class="place" style="left:13%;top:33%">Meeting<br>point</span>
+<span class="place" style="left:34%;top:44%">Entrance</span>
+<span class="place" style="left:51%;top:23%">B1</span>
+<span class="place" style="left:80%;top:7%">B2</span>
+<span class="place" style="left:73%;top:60%">B3</span>
+<div id="pins"></div>
+</div>
+<p id="caption"></p>
+</div>
+<div class="panel"><div class="mapHead"><h3>Shift list</h3><small>6 WORKERS</small></div>
+<div id="roster"></div></div></div>
+<div class="foot"><span>Choose a name to see their latest update. All people and events are fictional.</span><a href="index.html#room">Try the camera demo ↗</a></div>
+<details><summary>What do B1, B2 and B3 mean?</summary><p>They're names painted on different sections of the tunnel. A small device on the wall announces the section name to nearby wearables. The wearable sends the name and any call for help to the supervisor by radio. A zone gives you a place to start looking, not an exact position.</p><p>The map shows the supervisor's information. A dashed circle marks an old report. Someone who has lost contact may have moved. Only a check-in at the meeting point counts toward the evacuation total.</p></details>
+<details><summary>What has actually been built?</summary><p>These stories run in one browser. Picking a story resets the crew to a new example. The proposed first device has a help button and no camera. Radio range, location accuracy, battery life and response times still need testing. This is a demonstration, not an emergency service or a procedure for real incidents.</p><a href="core.html">Test the connection and explore the budget →</a></details>
+</main><script src="crew.js"></script></body></html>

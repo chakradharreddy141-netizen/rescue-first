@@ -83,3 +83,8 @@ summary{cursor:pointer;font-size:14px;color:#ffc465}
 .coreLink:hover{background:#ffda87}.jump{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;border-top:1px solid #ffffff22;padding-top:20px}
 @media(max-width:760px){#inspect{display:none}.coreLink{padding:10px 11px;font-size:12px;margin-right:0}.jump{display:block}.jump .coreLink{margin-top:10px}#reset{font-size:15px}#finish{padding:9px 6px;font-size:12px}}
 @media(max-width:365px){#reset b{display:none}#reset{font-size:13px}.coreLink,#finish{font-size:11px}}
+.crewGo{display:inline-block;border-radius:30px;font:600 14px Arial;letter-spacing:0;padding:13px 18px;background:#ffc250;color:#151515;text-decoration:none;margin-right:10px;pointer-events:auto}
+.crewGo:hover{background:#ffdc89}.coreLink{background:none;color:#f3f4f5;font-weight:400}.coreLink:hover{background:#ffffff19}
+#passage .crewGo{margin:5px 0;padding:15px 24px;font-size:16px}#passage #run{color:#f6f6f6;background:#06090caa;font-weight:400}
+@media(max-width:760px){.crewGo{font-size:12px;padding:11px;margin-right:3px}#finish{display:none}}
+@media(max-width:370px){header .crewGo{font-size:11px;padding:10px 8px}.coreLink{padding:8px 5px}}

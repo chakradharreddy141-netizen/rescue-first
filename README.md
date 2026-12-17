@@ -16,6 +16,10 @@ Rescue First proposes a kit that clips onto a hard hat. Underground, the helmet 
 
 > **Project stage** · Interactive browser prototype. The helmet, tunnel, camera views, radio links and emergency messages are simulated. The demo uses no personal location or camera data and contacts no emergency service. Physical performance and helmet compatibility remain unverified.
 
+## Take charge of a six-person shift
+
+[Choose a story](https://rescue-first-zeta.vercel.app/crew.html) and follow the yellow button. Try **Two alerts** to answer Arjun and Kiran separately, then start **Evacuation**. A name only counts when the person checks in at the meeting point. The six fictional workers share one browser simulation. No live devices or accounts are connected.
+
 ## What we plan to build first
 
 **Core** is the proposed camera-free experiment. [Simulate a lost reply and compare equipment costs](https://rescue-first-zeta.vercel.app/core.html). **Vision** is the future helmet concept illustrated below. Neither is a field-tested product.
