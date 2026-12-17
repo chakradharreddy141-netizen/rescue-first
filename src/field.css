@@ -88,3 +88,14 @@ summary{cursor:pointer;font-size:14px;color:#ffc465}
 #passage .crewGo{margin:5px 0;padding:15px 24px;font-size:16px}#passage #run{color:#f6f6f6;background:#06090caa;font-weight:400}
 @media(max-width:760px){.crewGo{font-size:12px;padding:11px;margin-right:3px}#finish{display:none}}
 @media(max-width:370px){header .crewGo{font-size:11px;padding:10px 8px}.coreLink{padding:8px 5px}}
+header .teamLink{color:#eef2f5;text-decoration:none;font:14px Arial;letter-spacing:0;padding:12px}header .teamLink:hover{text-decoration:underline}
+.about{position:relative;background:radial-gradient(ellipse at 100% 20%,#222f3b,transparent 48%),#0b0f13;line-height:1.55;color:#bbc5ce}
+.wrap{width:min(1120px,89%);margin:auto;padding-top:9vh}.about h2,.about h3{color:#fff;text-wrap:balance}.about h2{margin:14px 0 22px}.about p{max-width:62ch;line-height:1.5}
+.walk,.people,.stage,.closing{display:grid;gap:32px}.walk{grid-template-columns:repeat(3,1fr);margin:38px 0}.walk>div,.people>div{border-top:1px solid #ffffff2a;padding-top:22px}.about h3{margin:14px 0;font-size:clamp(21px,2vw,28px)}
+.stage,.people{grid-template-columns:1fr 1fr}.stage,#team{padding:74px 0}#team{border-top:1px solid #ffffff25;scroll-margin-top:10px}
+.stage dl{margin:0}.stage dl>div,.closing{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #ffffff26}.stage dd{color:#c1cbd3;margin:0;white-space:nowrap}.stage dl>div:nth-child(-n+2) dd{color:#78e2bf}
+.closing{border-top:1px solid #ffffff26;padding:28px 0;flex-wrap:wrap}.closing a{color:#ffc14a;font-size:15px;text-decoration:none}.closing a:hover{text-decoration:underline}
+@media(max-width:850px){header .teamLink{display:none}.walk,.stage,.people{grid-template-columns:1fr;gap:20px}.stage,#team{padding:45px 0}.about h2{font-size:clamp(31px,6vw,45px)}.about{font-size:15px}.wrap{padding-top:44px}}
+@media(max-width:430px){header .coreLink{padding:10px 4px;font-size:11px}.crewGo{margin:0;padding-inline:10px}header{left:4%;right:4%}}
+@media(max-width:350px){header .coreLink{display:none}}
+.stage dd a{color:inherit;text-decoration:none}.stage dd a:hover{text-decoration:underline}

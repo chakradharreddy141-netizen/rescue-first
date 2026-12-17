@@ -1,0 +1,4 @@
+.numbers,.actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap}.numbers{margin:42px 0;align-items:stretch}.numbers>div{border-top:1px solid #ffffff40;padding-top:25px;flex:1;min-width:200px;color:var(--muted)}.numbers h3{font-size:clamp(30px,3.3vw,49px);color:#fff}
+.actions a{font-weight:600;font-size:15px;text-decoration:none}.actions a:first-child{background:var(--gold);color:#141719;border-radius:28px;padding:14px 22px}.actions a:hover{text-decoration:underline}
+#brief{background:radial-gradient(ellipse at 70% 0,#223141,transparent 70%);padding:7vw 4vw;border-radius:0 0 28px 28px}#brief h1{max-width:16ch}
+@media(max-width:600px){.numbers{gap:14px;margin:23px 0}.numbers>div{padding-top:14px}.numbers h3{margin:7px 0}.actions{gap:14px}nav div a{font-size:12px}nav div{gap:9px}}

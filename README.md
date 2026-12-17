@@ -4,7 +4,7 @@
 
 **When GPS disappears underground, how does a worker tell the supervisor where to look?**
 
-[**Try Core and calculate costs ↗**](https://rescue-first-zeta.vercel.app/core.html) &nbsp; · &nbsp; [**Open the 3D experience ↗**](https://rescue-first-zeta.vercel.app/) &nbsp; · &nbsp; [**Jump to the rescue demo ↗**](https://rescue-first-zeta.vercel.app/#room) &nbsp; · &nbsp; [Run locally](#run-locally)
+[**Try the camera-free demo ↗**](https://rescue-first-zeta.vercel.app/core.html) &nbsp; · &nbsp; [**Open the 3D experience ↗**](https://rescue-first-zeta.vercel.app/) &nbsp; · &nbsp; [**Jump to the rescue demo ↗**](https://rescue-first-zeta.vercel.app/#room) &nbsp; · &nbsp; [Run locally](#run-locally)
 
 [![Yellow hard hat with a clip-on camera, side controls and rear radio module](docs/helmet.jpg)](https://rescue-first-zeta.vercel.app/)
 
@@ -20,9 +20,11 @@ Rescue First proposes a kit that clips onto a hard hat. Underground, the helmet 
 
 [Choose a story](https://rescue-first-zeta.vercel.app/crew.html) and follow the yellow button. Try **Two alerts** to answer Arjun and Kiran separately, then start **Evacuation**. A name only counts when the person checks in at the meeting point. The six fictional workers share one browser simulation. No live devices or accounts are connected.
 
+[Investor brief and proposed validation costs](https://rescue-first-zeta.vercel.app/investors)
+
 ## What we plan to build first
 
-**Core** is the proposed camera-free experiment. [Simulate a lost reply and compare equipment costs](https://rescue-first-zeta.vercel.app/core.html). **Vision** is the future helmet concept illustrated below. Neither is a field-tested product.
+**Core** is the proposed camera-free experiment. [Simulate a lost reply](https://rescue-first-zeta.vercel.app/core.html). **Vision** is the future helmet concept illustrated below. Neither is a field-tested product.
 
 ## Try the rescue in under a minute
 
@@ -107,7 +109,7 @@ The test script requires Microsoft Edge. It checks scroll positions, mobile layo
 | [simulator.js](src/simulator.js) | Privacy, location, alert timing and supervisor actions |
 | [room.html](src/room.html) · [field.css](src/field.css) | Guided demo and responsive layout |
 
-The standalone Core experience is maintained directly in public/core.html, public/core.css and public/core.js. Its cost assumptions are in public/bench.csv.
+The standalone Core experience is maintained directly in public/core.html, public/core.css and public/core.js. The public investor brief is in public/investors.html with calculations in public/investors.js. The cost assumptions are in public/bench.csv.
 
 Commit the regenerated public/index.html with source changes. Vercel serves the public directory from main.
 

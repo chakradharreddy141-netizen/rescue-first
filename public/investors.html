@@ -1,0 +1,79 @@
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rescue First | Investor brief</title>
+<meta name="description" content="Explore the proposed Rescue First Core experiment, hardware cost estimates, risks and six-month validation plan.">
+<link rel="stylesheet" href="core.css"><link rel="stylesheet" href="brief.css"></head>
+<body><header><nav><a class="brand" href="index.html"><b>+</b> Rescue First</a><div><a href="#case">Market</a><a href="#risks">Risks</a><a href="#cost">Costs</a><a href="#plan">Plan</a></div></nav></header>
+<main>
+<section id="brief"><div class="eyebrow">PUBLIC INVESTOR BRIEF &nbsp; / &nbsp; IDEA STAGE</div>
+<h1>A call for help beyond GPS.</h1>
+<p class="lead">Rescue First Core is a proposed camera-free wearable for enclosed worksites. We want to test whether knowing a worker’s last reliable zone helps supervisors choose where to start looking.</p>
+<div class="numbers"><div><small>PROPOSED REQUEST</small><h3>₹5 lakh</h3>Six months of validation</div><div><small>BENCH SETUP</small><h3>₹8,675</h3>Estimate before lab access</div><div><small>EVIDENCE TODAY</small><h3>Simulation</h3>No field results yet</div></div>
+<div class="actions"><a href="crew.html">Run the crew demo →</a><a href="pitch.html">View the short pitch ↗</a><a href="#cost">Model a test budget ↓</a></div>
+</section>
+<section id="case"><div class="eyebrow">01 &nbsp; / &nbsp; MARKET HYPOTHESIS</div>
+<h2>One route, one buyer, one drill.</h2>
+<p class="lead">Our first prospective buyer is a contractor managing a tunnel or enclosed construction route. We would compare a supervisor’s existing radio and check-in process with a zone-based alert in a controlled drill.</p>
+<div class="comparison"><div><small>WHO WOULD PAY?</small><h3>The site operator</h3>Ask a safety supervisor where current procedures fail. Then ask the budget owner what reduction in search time or missed check-ins would justify a paid trial.</div><div><small>WHAT WOULD THEY BUY?</small><h3>A working route</h3>Price wearables together with markers, receivers, installation, training and support. Charge for ongoing service only if buyers value it. No selling price or recurring margin has been validated.</div></div>
+<p class="fine">We have no confirmed pilot, signed orders or measured market share. A bottom-up estimate needs a count of reachable sites, workers per site, the equipment needed for each route and a tested price.</p>
+</section>
+<section id="risks">
+<div class="eyebrow">02 &nbsp; / &nbsp; ENGINEERING DECISIONS</div>
+<h2>Build the alert first.</h2>
+<p class="lead">The <a href="index.html">3D helmet</a> shows a possible future version called Vision. Our first physical test, Core, would use one button, three wall markers and a receiver plugged into a laptop. No camera, smartphone, GPS or cloud connection is required.</p>
+<div class="comparison"><div><small>CORE &nbsp; / &nbsp; FIRST EXPERIMENT</small><h3>Where should we look?</h3>Bluetooth markers broadcast zone names. A wearable sends an SOS and the latest reliable zone over a low-power radio called LoRa. A gateway passes it to a local laptop over USB.</div><div><small>VISION &nbsp; / &nbsp; FUTURE CONCEPT</small><h3>What could video add?</h3>Optional camera and outdoor positioning only if workers and buyers see a need. The <a href="index.html#room">camera demo</a> shows a proposed emergency override. Core captures no footage.</div></div>
+<h3 class="sub">Risks and proposed tests</h3>
+<div id="decisions">
+<details open><summary>01 &nbsp; A zone might be wrong or out of date</summary><p>Signal strength can shift at a doorway. Show the age of the last reading and keep it separate from a current zone. Test a five-second expiry. If two markers disagree or the reading expires, send “unknown” with the SOS. The demo uses a fixed zone to illustrate the rule.</p><strong>Test</strong> Walk both directions through marked boundaries. Count wrong and unknown readings separately across 100 positions.</details>
+<details><summary>02 &nbsp; A tunnel bend blocks the radio</summary><p>A wall marker identifies the area. It cannot carry an alert to the desk. A gateway needs a usable path, and extra relays may be necessary around bends. <a href="https://stacks.cdc.gov/view/cdc/46801">NIOSH measurements</a> illustrate why corners need testing. We claim no fixed range.</p><strong>Test</strong> Map dead spots, disconnect power and measure both directions before adding gateways. Keep existing emergency procedures in place.</details>
+<details><summary>03 &nbsp; The button works, but nobody gets the alert</summary><p>The 15-second pause in Vision filters brief GPS losses. SOS bypasses that wait. Core has no GPS timer. A press, delivery to the desk, human confirmation and actual rescue are different events. Retry with the same incident ID so a repeat does not open a second incident.</p><strong>Test</strong> Drop only the return message, reboot each end and test multiple senders. Never show human confirmation until a matching reply reaches the worker. Radio timing needs review before transmission.</details>
+<details><summary>04 &nbsp; A clip changes how the helmet performs</summary><p>Core starts on a bench. No drilling, shell modification or universal fit claim. The helmet render illustrates an idea. Its weight is a design estimate. A clip could interfere with the suspension, earmuffs or electrical protection.</p><strong>Test</strong> Review three named helmet models with their manufacturers. Weigh the full assembly and evaluate retention and compatibility before any wear trial.</details>
+<details><summary>05 &nbsp; Workers do not want cameras or constant tracking</summary><p>Core omits video entirely. In Vision, a powered-off camera cannot record the seconds before SOS. Recording could begin only after startup. Video stays local unless a separate broadband path exists. LoRa carries small messages.</p><strong>Test</strong> Ask workers what data they accept. Use temporary IDs for drills, restrict access and agree on deletion periods. Validate the camera power cut independently if Vision proceeds.</details>
+<details><summary>06 &nbsp; The selected modem lacks satellite positioning</summary><p>Core skips the modem. For Vision, <a href="https://www.quectel.com/content/uploads/2024/02/Quectel_EC200U_Series_Hardware_Design_V1.2.pdf#page=15">Quectel’s EC200U-CN documentation</a> marks satellite positioning as optional and does not list NavIC in the cited table.</p><strong>Test</strong> Verify the exact order code, antenna, network bands and firmware on a sample before making any compatibility claim.</details>
+<details><summary>07 &nbsp; The battery runs out or a gloved press fails</summary><p>USB power keeps battery design out of the bench test. The proposed 1.5-second hold may be difficult under stress. No runtime or glove performance has been measured.</p><strong>Test</strong> Compare short, sustained and accidental presses. Measure current during scanning, retries and low-battery operation. Test an eight-hour shift on reviewed hardware before promising one.</details>
+<details><summary>08 &nbsp; The hardware is unsuitable for the site</summary><p>A development board or an IN865 listing does not grant site approval. Check the exact equipment, antenna, applicable radio conditions and <a href="https://www.eservices.dot.gov.in/equipment-type-approval-eta">DoT equipment approval</a> with a qualified reviewer.</p><strong>Boundary</strong> Start in a supervised, non-hazardous setting. Hazardous mines, live safety use and claims of certification are outside this experiment.</details>
+<details><summary>09 &nbsp; Installation costs more than the equipment</summary><p>Account for power, gateway placement, route mapping, replacement parts, operator training and support. We have no validated selling price or subscription margin.</p><strong>Test</strong> Compare the full installed cost against current radios and check-in routines. Ask a purchasing manager which improvement would justify a paid trial.</details>
+</div>
+</section>
+<section id="cost">
+<div class="eyebrow">03 &nbsp; / &nbsp; COST EXPLORER</div>
+<h2>What does one test cost?</h2>
+<p class="lead">Two radio boards and three wall markers come to <b>₹4,225</b> at the listed prices. Add an estimated ₹4,450 for setup and delivery. The first bench test still needs a computer, supervised workspace and engineering support.</p>
+<div class="calculator">
+<div>
+<label>Wearables <output id="nw"></output><input id="w" type="range" min="1" max="10" value="1"></label>
+<label>Wall markers <output id="nm"></output><input id="m" type="range" min="1" max="20" value="3"></label>
+<label>Gateways <output id="ng"></output><input id="g" type="range" min="1" max="5" value="1"></label>
+<label class="check"><input type="checkbox" id="access"> Include laptop and lab access allowance</label>
+<button id="defaults">Reset to one bench test</button>
+</div>
+<div class="bill">
+<small>ILLUSTRATIVE PURCHASE &nbsp; / &nbsp; INR</small>
+<div id="total" aria-live="polite"></div>
+<div>Radio kits <span id="kits"></span></div>
+<div>Marker boards <span id="markers"></span></div>
+<div>Setup allowance <span id="extras"></span></div>
+<div>Equipment access <span id="rental"></span></div>
+<p id="capacity"></p>
+</div>
+</div>
+<p class="fine">For comparison only. Setup assumes ₹350 per wearable for controls, ₹700 per radio pair equivalent for antenna contingencies, ₹1,200 per gateway for USB accessories, ₹900 for one fixture and ₹1,300 for delivery and incidentals. Access adds ₹20,000 for a laptop and ₹32,000 for lab time. Larger builds need fresh quotes for power, enclosures, wiring, relays and labour.</p>
+<h3 class="sub">What to source after funding</h3>
+<div class="item"><div><small>01 / WEARABLE + GATEWAY</small><h3>Seeed XIAO ESP32-S3 + Wio-SX1262</h3><p>Use the same kit at both ends. Confirm the exact IN865 variant, kit contents and delivery in writing. The seller displays a stock badge but describes a 20–25 day sourcing delay. The <a href="https://wiki.seeedstudio.com/wio_sx1262_with_xiao_esp32s3_kit/">manufacturer</a> lists test antennas. Avoid duplicate purchases.</p></div><a href="https://compoden.com/products/seeed-xiao-esp32-s3-wio-sx1262-lora-kit-for-meshtastic-in865">₹1,739 · Compoden ↗</a></div>
+<div class="item"><div><small>02 / WALL MARKERS</small><h3>ESP32-C3 Super Mini</h3><p>Program three boards to broadcast B1, B2 and B3. They need power, firmware and mounting. These are development boards, not finished battery beacons.</p></div><a href="https://roboman.in/product/esp32-c3-super-mini-development-board-with-headers-pins/">₹249 · Roboman ↗</a></div>
+<p class="fine">Indian seller listings reviewed 18 December 2026. Prices and availability can change. We have no binding quotes. <a href="bench.csv" download>Download the cost breakdown ↓</a></p>
+</section>
+<section id="plan">
+<div class="eyebrow">04 &nbsp; / &nbsp; VALIDATION PLAN</div>
+<h2>What would we test in six months?</h2>
+<p class="lead">We have software and a 3D concept. We still need equipment, a supervised workspace, a hardware mentor and a trial partner. These six-month targets are proposals, not results.</p>
+<div class="phases">
+<div><small>BEFORE SPENDING</small><h3>Ask five people.</h3>Interview workers, supervisors and a buyer about a real shift. Stop if nobody identifies a gap that a zone and a help button would address.</div>
+<div><small>MONTHS 1–2</small><h3>Test one pair.</h3>Simulate disconnects over USB first. Check both radio directions under supervision. A single false confirmation blocks expansion.</div>
+<div><small>MONTHS 3–4</small><h3>Map the gaps.</h3>Aim for 990 of 1,000 test alerts delivered within ten seconds in declared coverage and 90 correct zones in 100 checks. Publish misses by route.</div>
+<div><small>MONTHS 5–6</small><h3>Compare a drill.</h3>Only after review, test up to ten units alongside existing procedures. Compare time to select a search area, incorrect choices and installation costs.</div>
+</div>
+<details><summary>Proposed budget · ₹5,00,000 over six months</summary>
+<p>Equipment and access ₹65,000 · Electronics and assembly ₹1,10,000 · Mechanical work ₹45,000 · Coverage testing ₹55,000 · Software integration ₹45,000 · Supervised trials ₹65,000 · External review ₹75,000 · Formation and reserve ₹40,000.</p>
+<p>The bench test is inside the equipment allowance. We will reduce the request if the institute provides equipment or workspace. All spending depends on quotes and eligible expenses.</p></details>
+<div class="end"><h3>Rescue First</h3><a href="index.html">Explore the 3D concept ↗</a><a href="https://github.com/chakradharreddy141-netizen/rescue-first">Source code ↗</a><a href="#brief">Back to the brief ↑</a></div>
+</section></main><script src="investors.js"></script></body></html>
