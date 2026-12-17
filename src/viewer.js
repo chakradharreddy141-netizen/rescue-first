@@ -2,6 +2,8 @@ const scene=new T.Scene(),camera=new T.PerspectiveCamera(24,1,.01,6)
 const q=s=>document.querySelector(s),host=q('figure')
 const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'})
 host.append(renderer.domElement)
+renderer.domElement.addEventListener('webglcontextlost',showStill)
+
 renderer.toneMapping=T.NeutralToneMapping
 renderer.toneMappingExposure=1.02
 // HDR studio panels with feathered edges
@@ -26,7 +28,7 @@ sun.shadow.normalBias=.00056;sun.shadow.bias=-.00022;sun.shadow.radius=3
 root.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true}})
 const back=new T.DirectionalLight(0xdceaff,1.45);back.position.set(-1,.6,-1);scene.add(back)
 const shots=[
-[0,'01   /   VISION · 3D CONCEPT','Rescue First.','Six workers enter a tunnel. GPS stops at the entrance. How do you know where to look when someone calls for help?'],
+[0,'01   /   VISION · 3D CONCEPT','Rescue First.','Six workers enter a tunnel. GPS stops at the entrance. Where should the search start?'],
 [.13,'02   /   EXPLODED VIEW','Under the rim.','The camera, controls and power core lift away. Fit still needs testing on each helmet model.'],
 [.405,'03   /   REAR MODULE','Power & position.','A battery powers the radio. It sends short alerts to a nearby receiver, but a tunnel bend can block them.'],
 [.569,'04   /   CAMERA BAR','In clear view.','This future helmet concept includes a camera. Our first planned device, Core, sends an alert without recording video.'],
@@ -51,6 +53,10 @@ iris.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-eve
 host.append(iris)
 function distanceToRoom(){return q('#room').offsetTop}
 function draw(){
+ if(document.body.classList.contains('stillMode'))return
+ document.body.classList.add('loaded')
+ q('article').inert=p>=.13
+
  const zoom=reduced.matches?0:ease(p,1.005,1.09)
  const tunnel=p>=1.175
  iris.style.display='none'
@@ -97,7 +103,7 @@ function draw(){
  document.querySelectorAll('nav button').forEach((el,j)=>el.classList.toggle('active',i===j))
  }
  const f=reduced.matches?1:.24+.76*Math.min(i?ease(p,shots[i][0],shots[i][0]+.019):1,i===6?1:1-ease(p,shots[i+1][0]-.019,shots[i+1][0]))
- q('article').style.opacity=f*(1-ease(p,1,1.055));q('article').style.transform='translateY('+(1-f)*13+'px)'
+ q('article').style.opacity=(.8+.2*f)*(1-ease(p,1,1.055));q('article').style.transform='translateY('+(1-f)*13+'px)'
  if(p>=1.101&&!reduced.matches){
     if(iris.width!==renderer.domElement.width||iris.height!==renderer.domElement.height){
       iris.width=renderer.domElement.width;iris.height=renderer.domElement.height
@@ -119,8 +125,8 @@ function animate(t){
  draw();if(p!==target)frame=requestAnimationFrame(animate)
 }
 function request(){if(!frame){last=performance.now();frame=requestAnimationFrame(animate)}}
-function sync(){target=T.MathUtils.clamp(scrollY*END/distanceToRoom(),0,END);request()}
-function resize(){renderer.setPixelRatio(Math.min(1.8,devicePixelRatio,Math.sqrt(3000000/(innerWidth*innerHeight))));renderer.setSize(host.clientWidth,host.clientHeight);sync()}
+function sync(){const next=T.MathUtils.clamp(scrollY*END/distanceToRoom(),0,END);if(next!==target||p!==target){target=next;request()}}
+function resize(){renderer.setPixelRatio(Math.min(host.clientWidth<760?1.45:1.8,devicePixelRatio,Math.sqrt(3000000/(innerWidth*innerHeight))));renderer.setSize(host.clientWidth,host.clientHeight);sync();request()}
 host.onpointerdown=e=>{if(p>1)return;start=[e.clientX,e.clientY,angle,tilt];host.setPointerCapture(e.pointerId)}
 host.onlostpointercapture=()=>start=null
 host.onpointermove=e=>{if(start){angle=start[2]-(e.clientX-start[0])*.007;tilt=T.MathUtils.clamp(start[3]+(e.clientY-start[1])*.005,-1,1);request()}}

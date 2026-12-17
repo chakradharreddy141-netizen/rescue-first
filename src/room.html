@@ -1,7 +1,7 @@
 </style><body>
-<main><noscript><a href="core.html">See how the alert works</a></noscript><figure aria-label="Drag to rotate the helmet"></figure><article><small></small><h1></h1><p></p></article>
-<div id="passage"><small>SECTOR B &nbsp; / &nbsp; UNDERGROUND</small><h2>Beyond GPS.</h2><p>Six people are on shift. Can you account for everyone when a tunnel loses contact?</p><a class="crewGo" href="crew.html">Meet the crew →</a><button id="run">Or follow Arjun’s camera ↓</button></div>
-<header><button id="reset"><b>+</b>Rescue First</button><div><a class="crewGo" href="crew.html">Crew demo →</a><a class="coreLink" href="core.html">How it works</a><a class="teamLink" href="#team">Team</a><button id="inspect">Exploded view</button> <button id="finish">Camera demo</button></div></header>
+<a class="skip" href="crew.html">Skip the 3D tour and meet the crew</a><main><noscript><a href="core.html">See how the alert works</a></noscript><figure aria-label="Drag to rotate the helmet"></figure><article class="hero"><small>INTERACTIVE CONCEPT</small><h1>Rescue First.</h1><p>GPS stops at the entrance. Where should the search start?</p><div id="heroLinks"><a href="crew.html#drill">Take the 60-second challenge →</a><a href="core.html">Try the help button</a></div></article>
+<div id="passage"><small>SECTOR B &nbsp; / &nbsp; UNDERGROUND</small><h2>Beyond GPS.</h2><p>Six people are on shift. Can you account for everyone when a tunnel loses contact?</p><a class="crewGo" href="crew.html">Meet the crew →</a><button id="run">Try the camera demo ↓</button></div>
+<header><button id="reset"><b>+</b>Rescue First</button><div><a class="crewGo" href="crew.html">Meet the crew →</a><a class="coreLink" href="core.html">How it works</a><a class="teamLink" href="#team">Team</a><button id="inspect">See the parts</button> <button id="finish">Camera demo</button></div></header>
 <footer><span>↓ SCROLL TO EXPLORE</span><nav aria-label="Chapters"></nav><span>DRAG TO ROTATE</span></footer><progress max="1"></progress></main>
 <div id="journey"></div>
 <section id="room" aria-label="Worker safety simulation">
@@ -48,4 +48,16 @@
 <div class="people"><div><small>FOUNDER</small><h3>Kurichety Venkata Sesha Sai Asrith</h3>Product direction, customer interviews and partnerships.</div><div><small>BACKEND &amp; SOFTWARE</small><h3>Chakradhar Reddy Ponnapureddy</h3>Simulation, dashboard development and software testing.</div></div></div>
 <div class="closing"><a href="crew.html">Meet the crew →</a><a href="investors.html">Investor brief ↗</a><a href="https://github.com/chakradharreddy141-netizen/rescue-first">GitHub ↗</a><a href="#journey">Back to top ↑</a></div>
 </div></section>
-<script>JS_HERE</script></body></html>
+<script>function showStill(){
+document.body.classList.add("stillMode")
+document.querySelector('main').inert=false
+document.querySelector('header').inert=false
+document.querySelector('article').classList.add('hero')
+document.querySelector('article small').textContent="VISION / CONCEPT PREVIEW"
+document.querySelector('article h1').textContent="Rescue First."
+document.querySelector('article p').textContent="The 3D tour is unavailable here. You can still try the crew challenge."
+document.getElementById('reset').onclick=()=>scrollTo(0,0)
+if(location.hash==='#room')location.replace('core.html')
+}
+try{JS_HERE
+}catch(e){console.error(e);showStill()}</script></body></html>

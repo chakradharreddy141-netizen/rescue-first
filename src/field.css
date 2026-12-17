@@ -99,3 +99,25 @@ header .teamLink{color:#eef2f5;text-decoration:none;font:14px Arial;letter-spaci
 @media(max-width:430px){header .coreLink{padding:10px 4px;font-size:11px}.crewGo{margin:0;padding-inline:10px}header{left:4%;right:4%}}
 @media(max-width:350px){header .coreLink{display:none}}
 .stage dd a{color:inherit;text-decoration:none}.stage dd a:hover{text-decoration:underline}
+.skip{position:fixed;top:-90px;z-index:10;background:white;color:#141618;padding:14px}.skip:focus{top:5px}
+main{background:radial-gradient(ellipse at 67% 44%,#424950 0%,#1b2329 33%,#080c10 74%)}
+body:not(.loaded) figure,.stillMode figure{background:url('helmet.webp') center/100% auto no-repeat}
+#heroLinks{display:none}.hero #heroLinks{display:flex;align-items:flex-start;flex-direction:column;gap:17px;margin-top:25px;pointer-events:auto}
+#heroLinks a{color:#eee;font-size:15px;text-decoration:none;border-bottom:1px solid #76818b;padding-bottom:4px}
+#heroLinks a:first-child{color:#12161b;font-weight:bold;letter-spacing:-.3px;background:#ffc252;padding:15px 20px;border:0;border-radius:30px}
+#heroLinks a:first-child:hover{background:#ffdc93}#heroLinks a:hover{color:#ffbd44}
+article small{color:#ffcc68}header .crewGo{background:#ffffff10;color:white;border:1px solid #ffffff3b}
+header .crewGo:hover{background:#ffffff25}
+.stillMode main{position:relative;min-height:100svh;inset:auto;background:radial-gradient(ellipse at 67% 44%,#424950,#080c10 74%)!important}
+.stillMode figure{opacity:1!important;cursor:default}.stillMode article,.stillMode header{opacity:1!important;transform:none!important}
+.stillMode :is(canvas,#room,#journey,#passage,footer,#inspect,#finish,progress){display:none!important}
+:focus-visible{outline:3px solid #7cdeff;outline-offset:3px}
+@media(max-width:980px){header .teamLink{display:none}header .coreLink{padding:9px 6px}.hero #heroLinks a:first-child{font-size:14px;padding:12px 15px}}
+@media(max-width:760px) and (min-height:541px){article.hero{top:58%}.hero #heroLinks{margin-top:14px;gap:12px;flex-direction:row;align-items:center;flex-wrap:wrap}.hero #heroLinks a{font-size:13px}.hero #heroLinks a:first-child{font-size:13px;padding:12px 13px}.hero h1{font-size:clamp(35px,10vw,55px)}body:not(.loaded) figure,.stillMode figure{background-size:155% auto;background-position:100% 31%}main{background:radial-gradient(ellipse at 50% 32%,#414951,#080c10 65%)}}
+@media(max-width:390px),(max-height:705px){.hero #heroLinks a:last-child{display:none}.hero #heroLinks{margin-top:10px}}
+@media(max-height:650px){footer{bottom:0}footer span{display:none}nav{margin:auto}.hero #heroLinks a:first-child{padding:11px;font-size:12px}}
+@media(max-width:760px) and (max-height:540px){header{top:4%}.hero #heroLinks{margin-top:6px}.hero p{font-size:12px}article.hero{top:54%}}
+@media(prefers-reduced-motion:reduce){#journey{height:400vh}}
+
+@media(max-width:760px){header .crewGo{font-size:12px;margin-right:5px}}
+@media(max-width:355px){header .crewGo{margin-right:0}}

@@ -37,7 +37,7 @@ function resetSim(){
  q('details').open=false;cancelHold();armedUntil=0;started=true
  state={start:now(),inside:false,lost:now(),mesh:false,privacy:false,beacon:true,relay:true,sos:false,ack:false,sent:false,next:0,bursts:0}
  q('ol').replaceChildren();record('Arjun is outside the tunnel. GPS is working.')
- if(tick)clearInterval(tick);tick=setInterval(refresh,125);scenePreview();refresh()
+ scenePreview();refresh();schedule()
 }
 function environment(inside){
  if(!started)resetSim();if(inside===state.inside)return
@@ -117,14 +117,23 @@ sos.onkeydown=e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();if(!
 sos.onkeyup=e=>release(e.code)
 addEventListener('blur',cancelHold);document.addEventListener('visibilitychange',cancelHold)
 q('#assist').onclick=()=>{if(now()<armedUntil)alarm();else{armedUntil=now()+5000;refresh()}}
-q('#ack').onclick=()=>{if(!state.sent||state.ack)return;state.ack=true;record('Operator acknowledged. Repeated alerts stopped.');refresh()}
+q('#ack').onclick=()=>{if(!state.sent||state.ack||(state.inside&&!state.relay))return;state.ack=true;record('Operator acknowledged. Repeated alerts stopped.');refresh()}
 q('#privacy').onclick=()=>{state.privacy=!state.privacy;record(state.privacy?'Privacy on. Camera power disconnected.':'Privacy off. Camera power restored.');refresh()}
 q('#inside').onclick=()=>environment(true);q('#outside').onclick=()=>environment(false)
 for(const id of ['beacon','relay'])q('#'+id).onclick=()=>{state[id]=!state[id];record((id==='beacon'?'B3 beacon':'LoRa relay')+(state[id]?' restored.':' unavailable.'));refresh()}
 q('#run').onclick=enterRoom
 q('#restart').onclick=resetSim
 q('#back').onclick=()=>{go(0);q('#reset').focus({preventScroll:true})}
-new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!started)resetSim()},{rootMargin:'0px 0px -10% 0px'}).observe(panel)
+let visible=false
+function schedule(){
+ clearInterval(tick)
+ if(!visible||document.hidden||document.body.classList.contains('stillMode')){cancelHold();armedUntil=0;return}
+ if(!started){resetSim();return}
+ refresh();tick=setInterval(refresh,250)
+}
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(panel)
+document.addEventListener('visibilitychange',schedule)
+
 if(location.hash==='#room')requestAnimationFrame(enterRoom)
 function guide(s,online){
  const route=q('#path')

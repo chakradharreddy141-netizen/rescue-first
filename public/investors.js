@@ -11,3 +11,11 @@ function calculate(){
 document.querySelectorAll('.calculator input').forEach(el=>el.oninput=calculate)
 $('defaults').onclick=()=>{$('w').value=1;$('m').value=3;$('g').value=1;$('access').checked=false;calculate()}
 calculate()
+function compareRoutes(){
+ const n=Number($('miss').value)
+ text('failureCount',n+' of 10 at the bend')
+ text('bend',((250-n)*100/250).toFixed(1)+'% at the bend')
+ text('routes',(250-n)+' of 250 on time here. The remaining routes together deliver '+(740+n)+' of 750 on time ('+((740+n)*100/750).toFixed(1)+'%).')
+}
+$('miss').oninput=compareRoutes
+compareRoutes()

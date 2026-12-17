@@ -32,6 +32,7 @@ const stories=[
  ['One person is unaccounted for.','Ravi’s old B1 report is a clue, not proof. In this story, a teammate finds him at the meeting point and checks his name.','Record Ravi’s check-in',2],
  ['All six have checked in.','The count reached six because each person was checked at the meeting point. A radio signal alone didn’t mark anyone safe.',null,2]]]
 ]
+let quiz=false
 let story=0,step=0,focus=0,first=0
 function status(i){
  const waiting=['SOS received',areas[i]+' · Needs help','red'],heard=['Reply received',areas[i]+' · Follow up','amber'],stale=['No contact','Last seen · '+areas[i],'stale'],outside=['Checked in','Meeting point','green']
@@ -54,12 +55,13 @@ function select(i){
  document.querySelectorAll('[data-person]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.person)===i))
  const [label,area,style]=status(i)
  $('caption').textContent=names[i]+' · '+(style.includes('stale')?area+'. Current location unknown.':label==='Checked in'?'Checked in at the meeting point.':areas[i]+' · '+label+'.')
- if(story===4&&!step){
+ if(!quiz&&story===4&&!step){
  if(i===4||i===0)first=i
  $('action').textContent='Confirm '+names[first]+'’s SOS'
  }
 }
 function render(){
+ if(!quiz)$('caption').setAttribute('aria-live','polite')
  const frames=stories[story][1],last=step===frames.length-1
  const [title,copy,action]=frames[step]
  $('step').textContent=last?'STORY COMPLETE':stories[story][0].toUpperCase()+'   /   '+(step+1)+' OF '+frames.length
@@ -95,3 +97,55 @@ $('action').onclick=()=>{
  step++;focus=story===4?4-first:frames[step][3];render()
 }
 start(0)
+const questions=[
+ [5,1,2,'How many are accounted for?','A message just came in from Arjun near B3. Check the meeting point before you answer.',['Four people','Five people','All six'],0,'Four people checked in outside. Arjun is still near B3. Ravi’s last location is old. Neither counts as present.'],
+ [1,1,1,'Where is Meera right now?','Meera’s SOS reached the desk. Her last update said B2, but her wall marker stopped working.',['Definitely B2','At the entrance','We don’t know'],2,'The old B2 report is a clue. The alert can get through without a fresh location.'],
+ [4,1,4,'Who is waiting for a reply?','Arjun and Kiran both called for help. You replied to Arjun. Look at the shift list.',['Neither worker','Kiran','Both workers'],1,'Each request needs its own reply. Arjun still needs follow-up, but Kiran hasn’t received a reply at all.'],
+ [3,1,3,'Does Sana know you replied?','Your desk recorded your confirmation, but the return link failed.',['Yes, it was sent','No proof yet'],1,'Sending a reply is different from delivering one. Sana’s device must receive the response before showing confirmation.']
+]
+let current=0,score=0
+function question(){
+ const [n,s,i,title,copy,answers,correct,why]=questions[current]
+ story=n;step=s;focus=i;first=0;render();if(current===0)$('count').textContent='Count the check-ins'
+ $('step').textContent='SHIFT CHALLENGE  /  '+(current+1)+' OF '+questions.length
+ $('title').textContent=title;$('copy').textContent=copy
+ $('choices').replaceChildren()
+ answers.forEach((label,index)=>{
+ const btn=document.createElement('button')
+ btn.textContent=label
+ btn.onclick=()=>{
+ const right=index===correct;if(current===0)$('count').textContent='4 / 6 checked in'
+ score+=Number(right)
+ $('choices').replaceChildren()
+ $('title').textContent=right?'Correct. '+answers[correct]+'.':'Answer: '+answers[correct]+'.'
+ $('copy').textContent=why
+ const next=document.createElement('button')
+ next.textContent=current===questions.length-1?'See your result →':'Next question →'
+ next.onclick=()=>{if(++current<questions.length){question();$('choices').firstChild.focus({preventScroll:true})}else finishQuiz()}
+ $('choices').append(next);next.focus({preventScroll:true})
+ }
+ $('choices').append(btn)
+ })
+}
+function finishQuiz(){
+ $('step').textContent='SHIFT CHALLENGE  /  COMPLETE'
+ $('title').textContent=score+' of '+questions.length+' correct'
+ $('copy').textContent='Three things to check on any alert: how old the location is, who got a reply, and who actually checked in. This exercise uses fictional events.'
+ $('choices').replaceChildren()
+ for(const [label,mode] of [['Try again',true],['Explore the stories',false]]){
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>changeMode(mode);$('choices').append(b)
+ }
+ $('choices').firstChild.focus({preventScroll:true})
+}
+const original=document.querySelector('.top p').textContent
+function setMode(enabled){
+ quiz=enabled;current=0;score=0
+ $('challenge').setAttribute('aria-pressed',quiz);$('guided').setAttribute('aria-pressed',!quiz)
+ document.querySelector('.top p').textContent=quiz?'You’re the supervisor. Read the map, choose an answer and see what the crew knows. Take as long as you need.':original
+ $('stories').hidden=quiz;document.querySelector('.controls').hidden=quiz;$('choices').hidden=!quiz
+ if(quiz)question();else start(0)
+}
+function changeMode(mode){history.replaceState(null,'',mode?'#drill':location.pathname);setMode(mode)}
+$('guided').onclick=()=>changeMode(false)
+$('challenge').onclick=()=>changeMode(true)
+if(location.hash==='#drill')setMode(true)

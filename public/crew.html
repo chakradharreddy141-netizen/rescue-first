@@ -9,10 +9,11 @@
 <main>
 <div class="top"><div><small>GUIDED SIMULATION &nbsp; / &nbsp; TUNNEL B</small><h1>Six people. One shift.</h1></div>
 <p>You're the supervisor. Choose a story and follow the yellow button to see what happens underground.</p></div>
+<div class="switch"><button id="guided" aria-pressed="true">Guided stories</button><button id="challenge" aria-pressed="false">Test yourself ↗</button></div>
 <div class="stories" aria-label="Choose a story" id="stories"></div>
 <div class="guide">
 <div aria-live="polite" aria-atomic="true"><small id="step"></small><h2 id="title"></h2><p id="copy"></p></div>
-<div class="controls"><button id="action"></button><button id="again" aria-label="Restart this story" title="Restart this story">↻</button></div>
+<div id="choices" hidden></div><div class="controls"><button id="action"></button><button id="again" aria-label="Restart this story" title="Restart this story">↻</button></div>
 </div>
 <div class="grid">
 <div class="canvas">

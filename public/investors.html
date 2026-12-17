@@ -8,7 +8,7 @@
 <h1>A call for help beyond GPS.</h1>
 <p class="lead">Rescue First Core is a proposed camera-free wearable for enclosed worksites. We want to test whether knowing a worker’s last reliable zone helps supervisors choose where to start looking.</p>
 <div class="numbers"><div><small>PROPOSED REQUEST</small><h3>₹5 lakh</h3>Six months of validation</div><div><small>BENCH SETUP</small><h3>₹8,675</h3>Estimate before lab access</div><div><small>EVIDENCE TODAY</small><h3>Simulation</h3>No field results yet</div></div>
-<div class="actions"><a href="crew.html">Run the crew demo →</a><a href="pitch.html">View the short pitch ↗</a><a href="#cost">Model a test budget ↓</a></div>
+<div class="actions"><a href="crew.html">Run the crew demo →</a><a href="pitch.html">View the short pitch ↗</a><a href="#cost">Model a test budget ↓</a><a href="#evidence">Stress-test the numbers ↓</a></div>
 </section>
 <section id="case"><div class="eyebrow">01 &nbsp; / &nbsp; MARKET HYPOTHESIS</div>
 <h2>One route, one buyer, one drill.</h2>
@@ -34,6 +34,37 @@
 <details><summary>09 &nbsp; Installation costs more than the equipment</summary><p>Account for power, gateway placement, route mapping, replacement parts, operator training and support. We have no validated selling price or subscription margin.</p><strong>Test</strong> Compare the full installed cost against current radios and check-in routines. Ask a purchasing manager which improvement would justify a paid trial.</details>
 </div>
 </section>
+<section id="evidence">
+<div class="eyebrow">RESEARCH NOTES &nbsp; / &nbsp; BEFORE A PILOT</div>
+<h2>What could a good average hide?</h2>
+<p class="lead">Suppose we run 1,000 tests across four routes and 990 arrive on time. If every late or missing alert came from one bend, that route would deliver only 96% on time.</p>
+<div class="comparison">
+<div><small>ILLUSTRATION · NO FIELD DATA</small><h3>Move the failures</h3>
+<label for="miss">Of 10 delayed or missing alerts, how many occur at the bend?</label>
+<input type="range" min="0" max="10" value="10" id="miss">
+<output id="failureCount" for="miss"></output>
+<p>Each route gets 250 attempts. The other three routes share the remaining failures. The overall rate stays at 99%.</p></div>
+<div aria-live="polite"><small>ON TIME · WITHIN TEN SECONDS</small>
+<h3 id="bend"></h3><p id="routes"></p>
+<p>Report each route and each direction. Count a missing alert as a failure, and never treat a blind spot as acceptable because other areas work well.</p></div>
+</div>
+<h3 class="sub">What we would test next</h3>
+<details open><summary>Can a strong signal point to the wrong zone?</summary>
+<p>Yes. A worker’s body, equipment and reflections can change the strength of a Bluetooth signal. A strong reading alone cannot prove proximity. <a href="https://www.bluetooth.com/blog/proximity-and-rssi/">Bluetooth SIG on signal strength</a></p>
+<p><strong>Experiment</strong> Walk both ways past each boundary with the device facing different directions. Compare repeated readings against marked positions. Record incorrect, unknown and stale results separately. Never block SOS while deciding a zone.</p></details>
+<details><summary>What if a power cut takes out two receivers?</summary>
+<p>Two receivers on the same power supply still share a failure. A tunnel bend can also interrupt their radio paths. <a href="https://stacks.cdc.gov/view/cdc/227196">NIOSH review of post-accident communications</a></p>
+<p><strong>Experiment</strong> Map power and cable dependencies. On an isolated test bench, simulate loss of each receiver, the laptop and shared power. Measure how soon the desk reports stale data and whether pending alerts survive restart. Compare independent power and a second path before quoting coverage.</p></details>
+<details><summary>Could yesterday’s reply confirm today’s alert?</summary>
+<p>The current demo scripts one incident per worker. It cannot establish that a real network handles duplicate messages or delayed replies. <a href="https://csrc.nist.gov/pubs/ir/8259/a/final">NIST’s connected-device baseline</a> covers device identity, data protection and access control.</p>
+<p><strong>Proposed design</strong> Authenticate devices and supervisors. Assign a unique incident ID, keep it across retries and save the event before replying. Require a matching, authenticated human confirmation. Test replayed replies, out-of-order delivery and power cycling. Any false confirmation stops expansion.</p></details>
+<details><summary>What happens when a whole crew presses SOS?</summary>
+<p>Two alerts on a screen do not prove radio capacity. If many devices retry together, messages could collide. The two-second interval on the website is just a simulation.</p>
+<p><strong>Experiment</strong> Compare one, two, five and ten simultaneous senders with separately logged incident IDs. Test staggered retries within reviewed airtime limits. Record first and last delivery times, missing replies and duplicate records. Reject any design that silently drops the second person.</p></details>
+<details><summary>Does 990 out of 1,000 establish 99% reliability?</summary>
+<p>It would describe the sample. Under an independent, constant-probability model, 990 successes in 1,000 tries gives a two-sided 95% exact binomial interval of about 98.17% to 99.52%. Repeated tests on the same route may share failure causes, so this interval may be overconfident. <a href="https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm">NIST exact binomial method</a></p>
+<p><strong>Reporting rule</strong> Define coverage and time limits before testing. Repeat across shifts and routes, separate late from missing cases and report raw counts. Test deliberate outages separately. These are research goals, not a safety guarantee.</p></details>
+</section>
 <section id="cost">
 <div class="eyebrow">03 &nbsp; / &nbsp; COST EXPLORER</div>
 <h2>What does one test cost?</h2>
@@ -58,7 +89,7 @@
 </div>
 <p class="fine">For comparison only. Setup assumes ₹350 per wearable for controls, ₹700 per radio pair equivalent for antenna contingencies, ₹1,200 per gateway for USB accessories, ₹900 for one fixture and ₹1,300 for delivery and incidentals. Access adds ₹20,000 for a laptop and ₹32,000 for lab time. Larger builds need fresh quotes for power, enclosures, wiring, relays and labour.</p>
 <h3 class="sub">What to source after funding</h3>
-<div class="item"><div><small>01 / WEARABLE + GATEWAY</small><h3>Seeed XIAO ESP32-S3 + Wio-SX1262</h3><p>Use the same kit at both ends. Confirm the exact IN865 variant, kit contents and delivery in writing. The seller displays a stock badge but describes a 20–25 day sourcing delay. The <a href="https://wiki.seeedstudio.com/wio_sx1262_with_xiao_esp32s3_kit/">manufacturer</a> lists test antennas. Avoid duplicate purchases.</p></div><a href="https://compoden.com/products/seeed-xiao-esp32-s3-wio-sx1262-lora-kit-for-meshtastic-in865">₹1,739 · Compoden ↗</a></div>
+<div class="item"><div><small>01 / WEARABLE + GATEWAY</small><h3>Seeed XIAO ESP32-S3 + Wio-SX1262</h3><p>Use the same kit at both ends. Confirm the exact IN865 variant, kit contents and delivery in writing. The seller lists 20–25 days to dispatch plus delivery. Seek a loan kit first and allow time for sourcing. The <a href="https://wiki.seeedstudio.com/wio_sx1262_with_xiao_esp32s3_kit/">manufacturer</a> lists test antennas. Avoid duplicate purchases.</p></div><a href="https://compoden.com/products/seeed-xiao-esp32-s3-wio-sx1262-lora-kit-for-meshtastic-in865">₹1,739 · Compoden ↗</a></div>
 <div class="item"><div><small>02 / WALL MARKERS</small><h3>ESP32-C3 Super Mini</h3><p>Program three boards to broadcast B1, B2 and B3. They need power, firmware and mounting. These are development boards, not finished battery beacons.</p></div><a href="https://roboman.in/product/esp32-c3-super-mini-development-board-with-headers-pins/">₹249 · Roboman ↗</a></div>
 <p class="fine">Indian seller listings reviewed 18 December 2026. Prices and availability can change. We have no binding quotes. <a href="bench.csv" download>Download the cost breakdown ↓</a></p>
 </section>

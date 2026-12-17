@@ -17,3 +17,9 @@ button{font:600 15px "Segoe UI",sans-serif;cursor:pointer;background:none;color:
 .guide{scroll-margin-top:10px}
 @media(min-width:961px){.pin:not(.green):after{content:attr(data-name);position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);font:600 13px "Segoe UI",sans-serif;color:white;text-shadow:0 1px 4px #000;background:#0b1219c9;border-radius:6px;padding:2px 6px}}
 @media(max-width:760px){.guide{scroll-margin-top:8px}.person em{font-size:12px}.person{gap:8px}.person strong{font-size:12px}.place{font-size:11px}}
+[hidden]{display:none!important}.switch,#choices{display:flex;gap:8px;flex-wrap:wrap}.switch{margin-bottom:14px}.switch button{font-size:14px;border:1px solid #475565}.switch button[aria-pressed=true]{background:#ffc35b;color:#14181d;border-color:transparent}
+#choices{max-width:440px;justify-content:flex-end;flex-shrink:0}
+#choices button{color:#171615;background:#ffd17b;padding:12px 17px}
+#choices button:hover{background:#ffe5ae}.guide:has(#choices:not([hidden])){min-height:170px}
+@media(max-width:960px){#choices{margin-top:15px;justify-content:flex-start}.top{margin-top:16px;margin-bottom:15px}}
+@media(max-width:520px){.switch button,#choices button{font-size:13px;padding:11px 12px}.top h1{font-size:32px}#choices{gap:6px}.guide:has(#choices:not([hidden])){min-height:0}}

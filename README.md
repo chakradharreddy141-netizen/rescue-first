@@ -18,6 +18,8 @@ Rescue First proposes a kit that clips onto a hard hat. Underground, the helmet 
 
 ## Take charge of a six-person shift
 
+[Take the four-question shift challenge →](https://rescue-first-zeta.vercel.app/crew.html#drill) · [Explore why a 99% average can hide a weak route →](https://rescue-first-zeta.vercel.app/investors#evidence)
+
 [Choose a story](https://rescue-first-zeta.vercel.app/crew.html) and follow the yellow button. Try **Two alerts** to answer Arjun and Kiran separately, then start **Evacuation**. A name only counts when the person checks in at the meeting point. The six fictional workers share one browser simulation. No live devices or accounts are connected.
 
 [Investor brief and proposed validation costs](https://rescue-first-zeta.vercel.app/investors)
@@ -98,6 +100,7 @@ cd rescue-first/src
 npm ci
 node build.cjs
 node test.cjs
+node review-test.cjs
 ~~~
 
 The test script requires Microsoft Edge. It checks scroll positions, mobile layouts, short and sustained SOS presses, failed delivery, retry and confirmation.
